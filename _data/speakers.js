@@ -389,7 +389,7 @@ const speakers = [
     id: "cmqajew9a03j401nszyd9gmyr",
     name: "Philippe Bourgau",
     bio: "Coach Agile Technique,\n\nJe contribue à ma mesure à rendre le monde du travail plus sûr pour les développeurs, et à les rendre plus fiers de leur travail.\n\nResponsable Product & Flow @ Shodo",
-    company: "Murex",
+    company: "Shodo",
     photoUrl: "/avatars/philippe-bourgau.webp",
     socials: [
       {
