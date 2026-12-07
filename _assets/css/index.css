@@ -187,6 +187,18 @@
   color: var(--default-background-color);
 }
 
+.ticketing .event-over {
+  color: var(--default-background-color);
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.event-over a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .pricings {
   display: flex;
   gap: 1rem;

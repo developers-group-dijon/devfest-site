@@ -29,6 +29,9 @@ function parseEvent(data) {
     dayCount:
       buildDay(data.rawEvent.dateEnd) - buildDay(data.rawEvent.dateStart) + 1,
     sessionCount: (data.sessions || []).filter((s) => !s.hideTrackTitle).length,
+    // Évalué au moment du build : le site est reconstruit à chaque push, donc
+    // tout build postérieur à la journée affiche l'accueil « après l'événement ».
+    isOver: data.rawEvent.dateEnd.getTime() < Date.now(),
   };
 }
 

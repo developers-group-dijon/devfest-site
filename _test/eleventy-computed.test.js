@@ -59,6 +59,22 @@ const fixtureRawSessions = [
 ];
 
 describe("event", () => {
+  test("isOver est vrai quand la fin de l'événement est passée", () => {
+    const event = computed.event({ rawEvent: fixtureRawEvent, sessions: [] });
+    assert.equal(event.isOver, true);
+  });
+
+  test("isOver est faux quand l'événement est à venir", () => {
+    const event = computed.event({
+      rawEvent: {
+        ...fixtureRawEvent,
+        dateEnd: new Date(Date.now() + 24 * 60 * 60 * 1000),
+      },
+      sessions: [],
+    });
+    assert.equal(event.isOver, false);
+  });
+
   test("dayCount couvre les jours inclus", () => {
     const event = computed.event({ rawEvent: fixtureRawEvent, sessions: [] });
     assert.equal(event.dayCount, 2); // 21 et 22

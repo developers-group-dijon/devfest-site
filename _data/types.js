@@ -107,6 +107,7 @@
  * @typedef EventProperties
  * @property {number} dayCount
  * @property {number} sessionCount
+ * @property {boolean} isOver vrai quand la fin de l'événement est passée (au moment du build)
  * @typedef {RawEvent & EventProperties} Event
  */
 

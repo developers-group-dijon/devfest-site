@@ -85,9 +85,6 @@ photos:
    <div class="centered-content">
       {%- if ticketing.pricings.length > 0 %}
       <h1>Réservez votre billet</h1>
-      {%- else %}
-      <h1>Suivez-nous <a class="link" href="{{ event.contact[0].url }}">les réseaux</a> pour ne pas manquer l'ouverture de la billetterie</h1>
-      {%- endif %}
       <div class="pricings">
       {%- for pricing in ticketing.pricings %}
          {%- set pricingUrl = pricing.url | default(ticketing.url) %}
@@ -107,6 +104,14 @@ photos:
          {%- endcall %}
       {%- endfor %}
       </div>
+      {%- elif event.isOver %}
+      {#- Billetterie retirée et journée passée : on remercie et on annonce la
+          suite plutôt que d'inviter à guetter une billetterie qui n'ouvrira plus. -#}
+      <h1>Le {{ event.name }} est terminé, merci à toutes et à tous&nbsp;!</h1>
+      <p class="event-over">Les vidéos des conférences seront bientôt publiées, ainsi qu'un résumé de la journée. Suivez-nous sur <a class="link" href="{{ event.contact[0].url }}">les réseaux</a> pour ne pas les manquer.</p>
+      {%- else %}
+      <h1>Suivez-nous <a class="link" href="{{ event.contact[0].url }}">les réseaux</a> pour ne pas manquer l'ouverture de la billetterie</h1>
+      {%- endif %}
    </div>
 </div>
 <div class="photos">
