@@ -20,34 +20,11 @@
  *   rester collé à l'écran.
  */
 
+// Billetterie retirée après l'édition du 4 décembre 2026 : sans `url`,
+// `embedUrl` ni tarif, le lien du header, le dialog et son JS disparaissent,
+// et l'accueil affiche le message de fin d'événement (cf. `event.isOver`).
 /** @type {import("./types.js").Ticketing} */
 export default {
-  comment:
-    "inclut le petit-déjeuner, le repas le midi et le café pour la journée",
-  url: "https://skedl.link/developersgroup-dijon/devfest-2026",
-  // url: "https://skedl-pub-staging.vercel.app/developersgroup-dijon/dev-fest-dijon-2026?embed=true&showHero=false&showTabs=false&showTeam=false&showMerch=false&showGallery=false&showSponsors=false",
-  embedUrl:
-    "https://skedl.link/developersgroup-dijon/devfest-2026?embed=true&showHero=false&showTabs=false&showTeam=false&showMerch=true&showGallery=false&showSponsors=true&layout=fill",
-  // "https://skedl-pub-staging.vercel.app/developersgroup-dijon/dev-fest-dijon-2026?embed=true&showHero=false&showTabs=false&showTeam=false&showMerch=false&showGallery=false&showSponsors=false",
-  pricings: [
-    {
-      id: "early",
-      name: "Tarif Early",
-      price: "27 €",
-      comment: "100 billets Early Bird en vente jusqu'au 31 octobre !",
-    },
-    {
-      id: "standard",
-      name: "Tarif Standard",
-      price: "37 €",
-      comment: "Ouvre le 1er novembre",
-    },
-    {
-      id: "etudiant",
-      name: "Tarif étudiant",
-      price: "20 €",
-      comment:
-        "Ce billet s'adresse aux personnes en situation de précarité, y compris les étudiants et les demandeurs d'emploi. Une pièce justificative pourra être demandée.",
-    },
-  ],
+  url: null,
+  pricings: [],
 };
