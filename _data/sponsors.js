@@ -24,6 +24,11 @@ export default [
         website: "https://www.ube.fr/",
         logoUrl: "/sponsors/ube.webp",
       },
+      {
+        name: "Département de la Côte-d'Or",
+        website: "https://www.cotedor.fr",
+        logoUrl: "/sponsors/cote-dor.webp",
+      },
     ],
   },
   {
