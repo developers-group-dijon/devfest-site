@@ -39,7 +39,7 @@ photos:
       </div>
    </div>
 </div>
-<div>
+<div id="a-propos">
    <div class="centered-content event-info">
       <div>
       {%- for comment in event.comments %}
@@ -56,7 +56,7 @@ photos:
    </div>
 </div>
 {%- if speakers.length > 0 %}
-<div>
+<div id="speakers">
    <div class="centered-content">
       <h1>Speakers</h1>
       <div class="speakers">
@@ -81,7 +81,7 @@ photos:
    </div>
 </div>
 {%- endif %}
-<div class="ticketing">
+<div class="ticketing" id="billetterie">
    <div class="centered-content">
       {%- if ticketing.pricings.length > 0 %}
       <h1>Réservez votre billet</h1>
@@ -114,7 +114,7 @@ photos:
       {%- endif %}
    </div>
 </div>
-<div class="photos">
+<div class="photos" id="photos">
    <div class="photo-link dark-zone" >
       <h1>Les temps forts du {{ (event.previousEditions | first).name }}</h1>
       <a class="visible-link" href="{{ event.photosLink }}">Voir toutes les photos</a>
@@ -123,7 +123,7 @@ photos:
    <div class="img photo{{ i }}" style="grid-area: photo{{ i + 1 }}; background-image: url({{ (photos[i] if photos[i] else '') | normalizeAssetUrl }})"></div>
    {%- endfor %}
 </div>
-<div class="map-container">
+<div class="map-container" id="lieu">
    <iframe title="Carte de localisation" class="map" width="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox={{event.location.bbox.lonMin}},{{event.location.bbox.latMin}},{{event.location.bbox.lonMax}},{{event.location.bbox.latMax}}&layer=mapnik&marker=47.313021,5.072583" style="border: none"></iframe>
    <div class="location dark-zone">
       <h1>Le lieu : {{ event.location.name }}</h1>
@@ -131,7 +131,7 @@ photos:
       <a class="visible-link address" href="https://www.openstreetmap.org/directions?from=&to={{ event.location.center.lat }},{{ event.location.center.lon }}" rel="noopener noreferrer">{{ event.location.address  }}</a>
    </div>
 </div>
-<div>
+<div id="organisateurs">
    <div class="centered-content team-info">
       <img class="team-photo" src="{{ teamPhoto | normalizeAssetUrl }}" alt="Photo de l'équipe organisatrice" loading="lazy" decoding="async">
       <div>
@@ -144,7 +144,7 @@ photos:
       </div>
    </div>
 </div>
-<div>
+<div id="association">
    <div class="centered-content">
       <h1>L'association à l'honneur</h1>
       <div class="sponsors">
@@ -160,11 +160,13 @@ photos:
    </div>
 </div>
 {%- if sponsors.length > 0 %}
-<div>
+{#- Les `id` des sections servent d'ancres pour partager un lien direct
+    (ex. `/#sponsors`), y compris par catégorie de sponsors. -#}
+<div id="sponsors">
    <div class="centered-content sponsor-types">
       <h1>Partenaires &amp; Sponsors</h1>
       {%- for sponsorType in sponsors %}
-      <div>
+      <div id="{{ sponsorType.name | slugify }}">
          <h2>{{ sponsorType.name }}</h2>
          <div class="sponsors">
             {%- for sponsor in sponsorType.sponsors %}
