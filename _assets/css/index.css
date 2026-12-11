@@ -419,3 +419,9 @@
 h1 a.link {
   text-decoration: underline;
 }
+
+/* Les sections de l'accueil servent d'ancres (`/#sponsors`…) : on décale
+   l'arrivée du défilement sous le header fixe pour ne pas masquer leur titre. */
+main [id] {
+  scroll-margin-top: 64px;
+}
