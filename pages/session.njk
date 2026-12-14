@@ -12,8 +12,9 @@
     layout: "page.njk",
     image: "/background/sessions.webp",
     css: "/css/session.css",
-    js: "/js/session-favorites.js",
     eleventyComputed: {
+        // Après l'événement, plus de favoris : pas de module à charger.
+        js: (data) => (data.event && data.event.isOver ? "" : "/js/session-favorites.js"),
         title: "{{ rawSession.title | safe }}",
         // Les données calculées (eleventyComputed) ne sont pas disponibles dans la pagination.
         // On travaille donc sur les rawSessions qu'on "résoud" ici
@@ -31,7 +32,9 @@
 ---
 <div class="main-content">
     <div class="session-actions">
+        {%- if not event.isOver %}
         <button class="session-fav-large" type="button" aria-pressed="false" data-session-id="{{ rawSession.id }}" aria-label="Ajouter aux favoris"><span class="star-off">{% iconSvg 'regular/bookmark' %}</span><span class="star-on">{% iconSvg 'solid/bookmark' %}</span><span class="label">Ajouter aux favoris</span></button>
+        {%- endif %}
         {%- if session.feedbackUrl %}
         <a class="session-feedback-large" href="{{ session.feedbackUrl }}" target="_blank" rel="noopener noreferrer">{% iconSvg 'regular/comment-dots' %}<span>Donner mon avis</span></a>
         {%- endif %}
@@ -52,7 +55,9 @@
         <h2 id="concurrent-sessions-title">En même temps</h2>
         {%- for other in concurrent %}
         <div class="concurrent-session">
+            {%- if not event.isOver %}
             <button class="session-fav" type="button" aria-pressed="false" data-session-id="{{ other.id }}" aria-label="Ajouter aux favoris" title="Ajouter aux favoris"><span class="star-off">{% iconSvg 'regular/bookmark' %}</span><span class="star-on">{% iconSvg 'solid/bookmark' %}</span></button>
+            {%- endif %}
             <a class="concurrent-session-link" href="/session/{{ other.id | slugify }}">
                 <div class="concurrent-session-meta">{{ other.dateStart | timeFormat }} ⋅ {{ other.tracks | mapName | join(', ') }}</div>
                 <div class="concurrent-session-title">{{ other.title }}</div>

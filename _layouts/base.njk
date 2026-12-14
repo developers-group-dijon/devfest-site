@@ -61,7 +61,7 @@ icons:
           <a class="item home" href="/">Accueil</a>
           {% if speakers.length > 0 %}<a class="item" href="/speakers/"><span class="speakers-icon">{% iconSvg 'solid/user' %}</span><span class="speakers-label">Speakers</span></a>{% endif %}
           {% if event.sessionCount > 0 %}<a class="item" href="/schedule/"><span class="schedule-icon">{% iconSvg 'solid/calendar' %}</span><span class="schedule-label">Programme</span></a>{% endif %}
-          {% if event.sessionCount > 0 %}<a class="item planning" href="/favoris/"><span class="planning-icon">{% iconSvg 'solid/bookmark' %}</span><span class="planning-label">Mon&nbsp;planning</span> <span class="fav-count" hidden>0</span></a>{% endif %}
+          {% if event.sessionCount > 0 and not event.isOver %}<a class="item planning" href="/favoris/"><span class="planning-icon">{% iconSvg 'solid/bookmark' %}</span><span class="planning-label">Mon&nbsp;planning</span> <span class="fav-count" hidden>0</span></a>{% endif %}
           {% if ticketing.url or ticketing.embedUrl %}{% call ticketingMacros.ticketingTrigger(ticketing.url, ticketing.embedUrl, "item ticketing-link") %}<span class="ticket-icon">{% iconSvg 'solid/ticket' %}</span><span class="ticket-label">Billetterie</span>{% endcall %}{% endif %}
           {% if event.sponsoringUrl %}<a class="item ticketing-link" href="{{ event.sponsoringUrl }}"><span class="sponsor-icon">{% iconSvg 'solid/euro' %}</span><span class="sponsor-label">Devenir&nbsp;sponsor</span></a>{% endif %}
         </div>
@@ -136,9 +136,15 @@ icons:
       </div>
     </dialog>
     {%- endif %}
+    {#- Une fois l'événement passé, le planning personnel (« Mon planning »,
+        favoris) n'a plus d'usage : ni lien, ni manifeste, ni module favoris. -#}
+    {%- if not event.isOver %}
     <script type="application/json" id="sessions-manifest">{{ rawSessions | sessionIds | dump | safe }}</script>
+    {%- endif %}
     <script src="{{ '/js/site.js' | normalizeAssetUrl }}" ></script>
+    {%- if not event.isOver %}
     <script type="module" src="{{ '/js/header-favorites.js' | normalizeAssetUrl }}"></script>
+    {%- endif %}
     {%- if ticketing.embedUrl %}
     <script type="module" src="{{ '/js/ticketing-sheet.js' | normalizeAssetUrl }}"></script>
     {%- endif %}

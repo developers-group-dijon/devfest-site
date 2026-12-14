@@ -4,9 +4,11 @@ layout: page.njk
 title: Le programme
 image: "/background/sessions.webp"
 css: "/css/schedule.css"
-js: "/js/schedule-favorites.js"
 eleventyComputed:
-   description: Cette année, le {{ event.name }} se déroulera sur {{ tracks.length }} scènes de façon simultanée. Découvrez le programme et sélectionnez vos talks favoris pour créer votre programme sur mesure !
+   # Après l'événement, plus de favoris : seuls les filtres restent actifs
+   # (`schedule-favorites.js` importe lui-même `schedule-filters.js`).
+   js: "{{ '/js/schedule-filters.js' if event.isOver else '/js/schedule-favorites.js' }}"
+   description: "{% if event.isOver %}Le {{ event.name }} s'est déroulé sur {{ tracks.length }} scènes de façon simultanée. Retrouvez le programme de la journée.{% else %}Cette année, le {{ event.name }} se déroulera sur {{ tracks.length }} scènes de façon simultanée. Découvrez le programme et sélectionnez vos talks favoris pour créer votre programme sur mesure !{% endif %}"
 ---
 
 <style>
@@ -17,6 +19,7 @@ eleventyComputed:
    }
    {%- endfor %}
 </style>
+{%- if not event.isOver %}
 <aside class="schedule-help full-width" data-help-key="schedule-favorites" hidden>
    <div class="schedule-help-icon">{% iconSvg 'solid/circle-info' %}</div>
    <div class="schedule-help-content">
@@ -26,6 +29,7 @@ eleventyComputed:
    </div>
    <button class="schedule-help-dismiss" type="button" aria-label="Masquer cette aide">×</button>
 </aside>
+{%- endif %}
 {%- if event.sessionsDraft -%}
 <div class="draft-warning full-width">
 Le planning présenté est une version provisoire qui est susceptible d'évoluer.
@@ -84,7 +88,9 @@ Le planning présenté est une version provisoire qui est susceptible d'évoluer
                {%- if session.feedbackUrl %}
                <a class="session-feedback" href="{{ session.feedbackUrl }}" target="_blank" rel="noopener noreferrer" aria-label="Donner mon avis sur cette session" title="Donner mon avis">{% iconSvg 'regular/comment-dots' %}</a>
                {%- endif %}
+               {%- if not event.isOver %}
                <button class="session-fav" type="button" aria-pressed="false" aria-label="Ajouter aux favoris" title="Ajouter aux favoris"><span class="star-off">{% iconSvg 'regular/bookmark' %}</span><span class="star-on">{% iconSvg 'solid/bookmark' %}</span></button>
+               {%- endif %}
             </div>
             {%- endif %}
             <div class="title">
