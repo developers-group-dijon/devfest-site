@@ -331,9 +331,9 @@ export default [
   {
     id: "cmpduoc1p015101p1dfvzjoks",
     title:
-      "La table-ronde logicielle comme produit interne : pourquoi vos devs sont vos vrais clients",
+      "La forge logicielle comme produit interne : pourquoi vos devs sont vos vrais clients",
     abstract:
-      "Dans beaucoup d’organisations, la table-ronde logicielle est vue comme un socle technique :\nGit, CI/CD, registry, sécurité, Kubernetes… et débrouillez-vous avec ça.\n\nRésultat ?\n- des pipelines contournés,\n- des outils sous-utilisés,\n- des équipes frustrées,\n- et une plateforme qui évolue au rythme des incidents, pas des besoins.\n\nEt si le problème n’était pas technique ?\n\nCe talk propose un changement de perspective :  \n**et si la table-ronde logicielle était un produit interne**, avec :\n- des utilisateurs (les développeurs),\n- une roadmap,\n- des choix UX,\n- et des arbitrages assumés.\n\nÀ travers des retours d’expérience concrets, nous verrons comment appliquer une vraie approche produit à une table-ronde logicielle pour créer une plateforme utile, adoptée… et aimée (ou au moins respectée).",
+      "Dans beaucoup d’organisations, la forge logicielle est vue comme un socle technique :\nGit, CI/CD, registry, sécurité, Kubernetes… et débrouillez-vous avec ça.\n\nRésultat ?\n- des pipelines contournés,\n- des outils sous-utilisés,\n- des équipes frustrées,\n- et une plateforme qui évolue au rythme des incidents, pas des besoins.\n\nEt si le problème n’était pas technique ?\n\nCe talk propose un changement de perspective :  \n**et si la forge logicielle était un produit interne**, avec :\n- des utilisateurs (les développeurs),\n- une roadmap,\n- des choix UX,\n- et des arbitrages assumés.\n\nÀ travers des retours d’expérience concrets, nous verrons comment appliquer une vraie approche produit à une forge logicielle pour créer une plateforme utile, adoptée… et aimée (ou au moins respectée).",
     dateStartStr: "2026-12-04T16:00:00.000+00:00",
     durationMinutes: 50,
     speakerIds: ["cmpduoc1g015001p12211uh04"],
