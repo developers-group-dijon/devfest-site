@@ -4,10 +4,17 @@ layout: page.njk
 title: Mon planning
 image: "/background/sessions.webp"
 css: "/css/favoris.css"
-js: "/js/favoris.js"
 eleventyComputed:
-   description: Retrouvez ici les sessions que vous avez ajoutées à vos favoris. Le planning est conservé dans votre navigateur ; un permalien permet de le partager entre appareils.
+   js: "{{ '' if event.isOver else '/js/favoris.js' }}"
+   description: "{% if event.isOver %}Le {{ event.name }} est terminé : le planning personnel n'est plus disponible.{% else %}Retrouvez ici les sessions que vous avez ajoutées à vos favoris. Le planning est conservé dans votre navigateur ; un permalien permet de le partager entre appareils.{% endif %}"
 ---
+{#- Une fois l'événement passé, la page reste en place (des liens de planning
+    partagé circulent) mais n'affiche plus qu'un renvoi vers le programme. -#}
+{%- if event.isOver %}
+<div class="full-width">
+   <p><a class="visible-link" href="/schedule/">Revoir le programme de la journée</a></p>
+</div>
+{%- else %}
 
 <div class="full-width">
    <div class="fav-preview-banner" hidden>
@@ -88,3 +95,4 @@ eleventyComputed:
       </div>
    </div>
 </div>
+{%- endif %}
